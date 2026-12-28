@@ -1,35 +1,32 @@
-# 🥘 Maa's Meal Magic
+# Maa's Meal Magic
 
-### Daily Indian Meal Ideas – Less Thinking, More Enjoying!
+### Daily Indian Meal Ideas
 
-Maa's Meal Magic is a simple and interactive food idea website designed to help you decide what to cook every day.
+Maa's Meal Magic is a simple and interactive website that helps users discover everyday meal ideas for breakfast, lunch, and dinner.
 
-Whether you're looking for breakfast, lunch, or dinner ideas, this website makes discovering everyday homemade meals easier and more enjoyable.
+The project aims to make daily meal planning easier by providing food suggestions, cooking time filters, and recipe inspiration.
 
-## ✨ Features
+## Features
 
-- 🍽️ Daily Indian meal ideas
-- 🌅 Breakfast, Lunch and Dinner categories
-- 🥗 Veg, Non-Veg, Special Veg and Special Non-Veg filters
-- ⏱️ Filter meals by cooking time
-- 🎲 Surprise Me feature to discover random meal ideas
-- 📖 Recipe and Ingredients section
-- ▶️ YouTube recipe search links
-- 📱 Mobile-friendly and responsive design
-- 🌿 Attractive green-themed interface
-- 💚 Animated background design
+- Breakfast, lunch, and dinner categories
+- Vegetarian and non-vegetarian meal filters
+- Cooking time filters
+- Random meal suggestions
+- Recipe and ingredient information
+- YouTube recipe search links
+- Responsive design for mobile and desktop
+- Animated background
 
-## 🛠️ Technologies Used
+## Technologies Used
 
 - HTML5
 - CSS3
 - JavaScript (Vanilla JS)
 
-## 📂 Project Structure
+## Project Structure
 
 ```text
-maas-meal-magic/
-│
+Maas-meal-magic/
 ├── index.html
 ├── styles.css
 ├── script.js
@@ -38,21 +35,21 @@ maas-meal-magic/
 └── README.md
 ```
 
-## 🚀 How to Run
+## How to Run
 
-1. Download or clone this repository.
-2. Keep all project files in the same folder.
-3. Open `index.html` in your browser.
-4. Explore meal ideas and discover recipes!
+1. Clone or download this repository.
+2. Keep all project files in the same directory.
+3. Open `index.html` in a web browser.
+4. Start exploring meal ideas and recipes.
 
-## 🎯 Project Purpose
+## Project Purpose
 
-The purpose of Maa's Meal Magic is to make everyday meal planning easier by providing simple food suggestions and recipe inspiration for families.
+This project was created to provide a simple and convenient way to explore everyday meal ideas and make meal planning easier.
 
-## 👨‍💻 Developer
+## Developer
 
-Created with ❤️ as a personal web development project.
+Created as a personal web development project.
 
 ---
 
-**Maa's Meal Magic – Made with ❤️ for every family asking "What should we cook today?"**
+**Maa's Meal Magic**
