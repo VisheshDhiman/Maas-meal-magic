@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maa's Meal Magic | Daily Indian Meal Ideas</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Animated slat background (decorative) -->
+    <canvas id="slatsCanvas" aria-hidden="true"></canvas>
+
+    <!-- Header Section -->
+    <header>
+        <nav>
+            <div class="brand">
+                 <h3>🥘Maa's <span>Meal Magic</span></h3>
+            </div>
+            <div class="nav-actions">
+                <a href="#ideas" data-en="Meal ideas" data-hi="खाने के सुझाव">Meal ideas</a>
+            </div>
+        </nav>
+
+        <div class="hero">
+            <div>
+                <div class="eyebrow" data-en="Less thinking. More enjoying." data-hi="कम सोचें, खाने का आनंद ज़्यादा लें।">
+                    Less thinking. More enjoying.
+                </div>
+                <h1 data-en="“Aaj khane mein kya banayein?” solved." data-hi="“आज खाने में क्या बनाएँ?” अब चिंता खत्म!">
+                    “Aaj khane mein kya banayein?” solved.
+                </h1>
+                <p data-en="Simple Indian breakfast and dinner ideas for busy mornings and relaxed evenings. Find something tasty without spending ages deciding." data-hi="व्यस्त सुबह और आरामदायक शाम के लिए आसान भारतीय नाश्ते और रात के खाने के सुझाव। बिना ज़्यादा सोचे कुछ स्वादिष्ट चुनें।">
+                    Simple Indian breakfast and dinner ideas for busy mornings and relaxed evenings. Find something tasty without spending ages deciding.
+                </p>
+            </div>
+            <div class="hero-card">
+                <div class="plate">🍜</div>
+                <strong data-en="Everyday food, easier" data-hi="रोज़ का खाना, अब आसान">Everyday food, easier</strong>
+                <br>
+                <small data-en="Fresh ideas for the whole family" data-hi="पूरे परिवार के लिए नए सुझाव">Fresh ideas for the whole family</small>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Meal Ideas Section -->
+        <section class="panel" id="ideas">
+            <div class="section-head">
+                <div>
+                    <h2 data-en="Find your next meal" data-hi="अगला भोजन चुनें">Find your next meal</h2>
+                    <p class="sub" data-en="Choose a time of day and discover easy home-style ideas." data-hi="दिन का समय चुनें और घर जैसे आसान खाने के सुझाव पाएँ।">
+                        Choose a time of day and discover easy home-style ideas.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Tabs -->
+            <div class="tabs">
+                <button class="tab active" data-time="breakfast" data-en="🌅 Morning breakfast" data-hi="🌅 सुबह का नाश्ता">🌅 Morning breakfast</button>
+                <button class="tab" data-time="lunch" data-en="☀️ Lunch" data-hi="☀️ दोपहर का खाना">☀️ Lunch</button>
+                <button class="tab" data-time="dinner" data-en="🌙 Night dinner" data-hi="🌙 रात का खाना">🌙 Night dinner</button>
+            </div>
+
+            <!-- Controls / Filters -->
+            <div class="controls">
+                <select id="category">
+                    <option value="all">All food categories</option>
+                    <option value="veg">Veg</option>
+                    <option value="nonveg">Non-veg</option>
+                    <option value="specialveg">Special veg</option>
+                    <option value="specialnonveg">Special non-veg</option>
+                </select>
+
+                <select id="speed">
+                    <option value="all">Any cooking time</option>
+                    <option value="quick">Quick (under 20 min)</option>
+                    <option value="long">20+ minutes</option>
+                </select>
+
+                <button class="action primary" id="surprise">✨ Surprise me</button>
+            </div>
+
+            <!-- Meal Cards Grid -->
+            <div class="meal-grid" id="mealGrid">
+                <!-- Example of meal card structure present in your file -->
+                <article class="meal">
+                    <div class="meal-top">
+                        <img src="https://i.pinimg.com/736x/0a/8b/87/0a8b87811260c7d5a6acc16c2314d5b3.jpg" alt="Poha" loading="lazy" onerror="this.onerror=null;this.src='https://loremflickr.com/720/480/indian-food';">
+                    </div>
+                    <div class="meal-body">
+                        <h3>Poha</h3>
+                        <div class="meta">⏱️ 15 min · Veg</div>
+                        <p>Light flattened rice with peas, peanuts and lemon.</p>
+                        <span class="tag">Veg</span>
+                        <div class="meal-actions">
+                            <button class="action secondary recipe-toggle">Recipe + Ingredients</button>
+                        </div>
+                    </div>
+                </article> 
+
+                <article class="meal">
+                    <div class="meal-top">
+                        <img src="https://i.pinimg.com/736x/53/89/1b/53891bd59595ff4404fdea648977c752.jpg" alt="Chicken Curry" loading="lazy" onerror="this.onerror=null;this.src='https://loremflickr.com/720/480/indian-food';">
+                    </div>
+                    <div class="meal-body">
+                        <h3>Chicken Curry</h3>
+                        <div class="meta">⏱️ 45 min · Non-veg</div>
+                        <p>Classic Indian chicken curry with spices and coconut milk.</p>
+                        <span class="tag">Non-veg</span>
+                        <div class="meal-actions">
+                            <button class="action secondary recipe-toggle">Recipe + Ingredients</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="meal">
+                    <div class="meal-top">
+                        <img src="https://i.pinimg.com/736x/b9/1c/ac/b91cac32b716379ada8e53388dfa270e.jpg" alt="Paneer Butter Masala" loading="lazy" onerror="this.onerror=null;this.src='https://loremflickr.com/720/480/indian-food';">
+                    </div>
+                    <div class="meal-body">
+                        <h3>Paneer Butter Masala</h3>
+                        <div class="meta">⏱️ 30 min · Special veg</div>
+                        <p>Creamy tomato-based curry with paneer cubes.</p>
+                        <span class="tag">Special veg</span>
+                        <div class="meal-actions">
+                            <button class="action secondary recipe-toggle">Recipe + Ingredients</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="meal">
+                    <div class="meal-top">
+                        <img src="https://i.pinimg.com/736x/19/8d/fc/198dfcd28da10ba9618a040f4e2ff2cb.jpg" alt="Prawn Masala" loading="lazy" onerror="this.onerror=null;this.src='https://loremflickr.com/720/480/indian-food';">
+                    </div>
+                    <div class="meal-body">
+                        <h3>Prawn Masala</h3>
+                        <div class="meta">⏱️ 35 min · Special non-veg</div>
+                        <p>Spicy prawn curry with a rich masala base.</p>
+                        <span class="tag">Special non-veg</span>
+                        <div class="meal-actions">
+                            <button class="action secondary recipe-toggle">Recipe + Ingredients</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="meal">
+                    <div class="meal-top">
+                        <img src="https://i.pinimg.com/736x/ad/78/1b/ad781bec9d702a569a67d6e41c7ff362.jpg" alt="Vegetable Sandwich" loading="lazy" onerror="this.onerror=null;this.src='https://loremflickr.com/720/480/indian-food';">
+                    </div>
+                    <div class="meal-body">
+                        <h3>Vegetable Sandwich</h3>
+                        <div class="meta">⏱️ 10 min · Veg</div>
+                        <p>Quick and easy sandwich with fresh vegetables and chutney.</p>
+                        <span class="tag">Veg</span>
+                        <div class="meal-actions">
+                            <button class="action secondary recipe-toggle">Recipe + Ingredients</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="meal">
+                    <div class="meal-top">
+                        <img src="https://i.pinimg.com/736x/58/bb/01/58bb01de209f533c0248c8371dd92f7f.jpg" alt="Dal Tadka" loading="lazy" onerror="this.onerror=null;this.src='https://loremflickr.com/720/480/indian-food';">
+                    </div>
+                    <div class="meal-body">
+                        <h3>Dal Tadka</h3>
+                        <div class="meta">⏱️ 25 min · Veg</div>
+                        <p>Yellow lentils cooked with spices and tempered with ghee.</p>
+                        <span class="tag">Veg</span>
+                        <div class="meal-actions">
+                            <button class="action secondary recipe-toggle">Recipe + Ingredients</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="meal">
+                    <div class="meal-top">
+                        <img src="https://i.pinimg.com/236x/89/28/ae/8928ae7011267fb9edcf6615abf128cf.jpg" alt="Butter Chicken" loading="lazy" onerror="this.onerror=null;this.src='https://loremflickr.com/720/480/indian-food';">
+                    </div>
+                    <div class="meal-body">
+                        <h3>Butter Chicken</h3>
+                        <div class="meta">⏱️ 50 min · Non-veg</div>
+                        <p>Rich and creamy chicken curry with butter and cream.</p>
+                        <span class="tag">Non-veg</span>
+                        <div class="meal-actions">
+                            <button class="action secondary recipe-toggle">Recipe + Ingredients</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="meal">
+                    <div class="meal-top">
+                        <img src="https://i.pinimg.com/1200x/af/20/8a/af208a66ff704c196e50a85034285d13.jpg" alt="Chole (Chickpea Curry)" loading="lazy" onerror="this.onerror=null;this.src='https://loremflickr.com/720/480/indian-food';">
+                    </div>
+                    <div class="meal-body">
+                        <h3>Chole (Chickpea Curry)</h3>
+                        <div class="meta">⏱️ 40 min · Special veg</div>
+                        <p>Spicy chickpea curry served with rice or bread.</p>
+                        <span class="tag">Special veg</span>
+                        <div class="meal-actions">
+                            <button class="action secondary recipe-toggle">Recipe + Ingredients</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="meal">
+                    <div class="meal-top">
+                        <img src="https://i.pinimg.com/1200x/2f/26/e8/2f26e89f7ec92703ccaffdcf74bbc994.jpg" alt="Fish Curry" loading="lazy" onerror="this.onerror=null;this.src='https://loremflickr.com/720/480/indian-food';">
+                    </div>
+                    <div class="meal-body">
+                        <h3>Fish Curry</h3>
+                        <div class="meta">⏱️ 45 min · Special non-veg</div>
+                        <p>Traditional fish curry with coconut milk and spices.</p>
+                        <span class="tag">Special non-veg</span>
+                        <div class="meal-actions">
+                            <button class="action secondary recipe-toggle">Recipe + Ingredients</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="meal">
+                    <div class="meal-top">
+                        <img src="https://i.pinimg.com/1200x/4e/b8/82/4eb88239b20c0d5e4017d99e99a3d995.jpg" alt="Mixed Vegetable Curry" loading="lazy" onerror="this.onerror=null;this.src='https://loremflickr.com/720/480/indian-food';">
+                    </div>
+                    <div class="meal-body">
+                        <h3>Mixed Vegetable Curry</h3>
+                        <div class="meta">⏱️ 30 min · Veg</div>
+                        <p>A medley of seasonal vegetables cooked in a light gravy.</p>
+                        <span class="tag">Veg</span>
+                        <div class="meal-actions">
+                            <button class="action secondary recipe-toggle">Recipe + Ingredients</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="meal">
+                    <div class="meal-top">
+                        <img src="https://i.pinimg.com/1200x/8a/60/ce/8a60ced933cc7f9cb5d9bc4b7a6d4ab7.jpg" alt="Tomato Basil Pasta" loading="lazy" onerror="this.onerror=null;this.src='https://loremflickr.com/720/480/indian-food';">
+                    </div>
+                    <div class="meal-body">
+                        <h3>Tomato Basil Pasta</h3>
+                        <div class="meta">⏱️ 20 min · Veg</div>
+                        <p>Simple and delicious pasta with a fresh tomato and basil sauce.</p>
+                        <span class="tag">Veg</span>
+                        <div class="meal-actions">
+                            <button class="action secondary recipe-toggle">Recipe + Ingredients</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="meal">
+                    <div class="meal-top">
+                        <img src="https://i.pinimg.com/736x/f1/0f/ee/f10fee482fb497559ec179981abc1558.jpg" alt="Lentil Soup" loading="lazy" onerror="this.onerror=null;this.src='https://loremflickr.com/720/480/indian-food';">
+                    </div>
+                    <div class="meal-body">
+                        <h3>Lentil Soup</h3>
+                        <div class="meta">⏱️ 25 min · Veg</div>
+                        <p>Hearty lentil soup with vegetables and spices.</p>
+                        <span class="tag">Veg</span>
+                        <div class="meal-actions">
+                            <button class="action secondary recipe-toggle">Recipe + Ingredients</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="meal">
+                    <div class="meal-top">
+                        <img src="https://i.pinimg.com/736x/09/b0/37/09b0375e4d83b249ea65ccfb89f5848f.jpg" alt="Vegetable Biryani" loading="lazy" onerror="this.onerror=null;this.src='https://loremflickr.com/720/480/indian-food';">
+                    </div>
+                    <div class="meal-body">
+                        <h3>Vegetable Biryani</h3>
+                        <div class="meta">⏱️ 60 min · Special veg</div>
+                        <p>Aromatic rice dish with mixed vegetables and spices.</p>
+                        <span class="tag">Special veg</span>
+                        <div class="meal-actions">
+                            <button class="action secondary recipe-toggle">Recipe + Ingredients</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="meal">
+                    <div class="meal-top">
+                        <img src="https://i.pinimg.com/1200x/6e/ad/6b/6ead6b6ebe1fea8af18066c04388f6db.jpg" alt="Goan Prawn Curry" loading="lazy" onerror="this.onerror=null;this.src='https://loremflickr.com/720/480/indian-food';">
+                    </div>
+                    <div class="meal-body">
+                        <h3>Goan Prawn Curry</h3>
+                        <div class="meta">⏱️ 50 min · Special non-veg</div>
+                        <p>Spicy Goan-style prawn curry with coconut milk.</p>
+                        <span class="tag">Special non-veg</span>
+                        <div class="meal-actions">
+                            <button class="action secondary recipe-toggle">Recipe + Ingredients</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="meal">
+                    <div class="meal-top">
+                        <img src="https://i.pinimg.com/736x/7a/d5/00/7ad50050afbbdb6c670f59496759b238.jpg" alt="Grilled Cheese Sandwich" loading="lazy" onerror="this.onerror=null;this.src='https://loremflickr.com/720/480/indian-food';">
+                    </div>
+                    <div class="meal-body">
+                        <h3>Grilled Cheese Sandwich</h3>
+                        <div class="meta">⏱️ 10 min · Veg</div>
+                        <p>Classic grilled cheese sandwich with melted cheese.</p>
+                        <span class="tag">Veg</span>
+                        <div class="meal-actions">
+                            <button class="action secondary recipe-toggle">Recipe + Ingredients</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="meal">
+                    <div class="meal-top">
+                        <img src="https://i.pinimg.com/736x/dc/01/4f/dc014fb1d581e2854529567ce8abd756.jpg" alt="Chicken Biryani" loading="lazy" onerror="this.onerror=null;this.src='https://loremflickr.com/720/480/indian-food';">
+                    </div>
+                    <div class="meal-body">
+                        <h3>Chicken Biryani</h3>
+                        <div class="meta">⏱️ 70 min · Special non-veg</div>
+                        <p>Fragrant rice dish with marinated chicken and spices.</p>
+                        <span class="tag">Special non-veg</span>
+                        <div class="meal-actions">
+                            <button class="action secondary recipe-toggle">Recipe + Ingredients</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="meal">
+                    <div class="meal-top">
+                        <img src="https://i.pinimg.com/1200x/58/4f/43/584f430dd54f19fd2a36e1391fcf7507.jpg" alt="Caesar Salad" loading="lazy" onerror="this.onerror=null;this.src='https://loremflickr.com/720/480/indian-food';">
+                    </div>
+                    <div class="meal-body">
+                        <h3>Caesar Salad</h3>
+                        <div class="meta">⏱️ 15 min · Veg</div>
+                        <p>Crisp romaine lettuce with Caesar dressing and croutons.</p>
+                        <span class="tag">Veg</span>
+                        <div class="meal-actions">
+                            <button class="action secondary recipe-toggle">Recipe + Ingredients</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="meal">
+                <div class="meal-top">
+                        <img src="https://i.pinimg.com/736x/93/77/99/93779980e5846334607840e23e46d80f.jpg" alt="Kadhi Pakoda" loading="lazy" onerror="this.onerror=null;this.src='https://loremflickr.com/720/480/indian-food';">
+                    </div>
+                <div class="meal-body">
+                    <h3>Kadhi Pakoda</h3>
+                    <div class="meta">⏱️ 40 min · Veg</div>
+                    <p>Crispy besan pakodas simmered in tangy yogurt and fenugreek gravy.</p>
+                    <span class="tag">Veg</span>
+                    <div class="meal-actions">
+                        <button class="action secondary recipe-toggle">Recipe + Ingredients</button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="meal">
+                <div class="meal-top">
+                        <img src="https://i.pinimg.com/736x/24/f8/01/24f8010305328cef8342c2c21afc37d1.jpg" alt="Namkeen Chawal (Tahri)" loading="lazy" onerror="this.onerror=null;this.src='https://loremflickr.com/720/480/indian-food';">
+                    </div>
+                <div class="meal-body">
+                    <h3>Namkeen Chawal (Tahri)</h3>
+                    <div class="meta">⏱️ 25 min · Veg</div>
+                    <p>Spiced yellow rice cooked with potato cubes, green peas, and whole spices.</p>
+                    <span class="tag">Veg</span>
+                    <div class="meal-actions">
+                        <button class="action secondary recipe-toggle">Recipe + Ingredients</button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="meal">
+                <div class="meal-top">
+                        <img src="https://i.pinimg.com/1200x/be/4a/ca/be4aca441f04dcc4ee175c7746465c01.jpg" alt="Sarson Ka Saag" loading="lazy" onerror="this.onerror=null;this.src='https://loremflickr.com/720/480/indian-food';">
+                    </div>
+                <div class="meal-body">
+                    <h3>Sarson Ka Saag</h3>
+                    <div class="meta">⏱️ 45 min · Veg</div>
+                    <p>Slow-cooked mustard greens and spinach mashed with garlic and white butter.</p>
+                    <span class="tag">Veg</span>
+                    <div class="meal-actions">
+                        <button class="action secondary recipe-toggle">Recipe + Ingredients</button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="meal">
+                <div class="meal-top">
+                        <img src="https://i.pinimg.com/1200x/d6/53/51/d6535182f8d313f8bd7fbda768dc71ab.jpg" alt="Dal Tadka" loading="lazy" onerror="this.onerror=null;this.src='https://loremflickr.com/720/480/indian-food';">
+                    </div>
+                <div class="meal-body">
+                    <h3>Dal Tadka</h3>
+                    <div class="meta">⏱️ 25 min · Veg</div>
+                    <p>Yellow pigeon pea lentils with sizzling ghee, cumin, garlic, and hing.</p>
+                    <span class="tag">Veg</span>
+                    <div class="meal-actions">
+                        <button class="action secondary recipe-toggle">Recipe + Ingredients</button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="meal">
+                <div class="meal-top">
+                        <img src="https://i.pinimg.com/736x/5f/ed/83/5fed83be2e4c4228a4d75d9f78674dcd.jpg" alt="Dal Makhani" loading="lazy" onerror="this.onerror=null;this.src='https://loremflickr.com/720/480/indian-food';">
+                    </div>
+                <div class="meal-body">
+                    <h3>Dal Makhani</h3>
+                    <div class="meta">⏱️ 50 min · Veg</div>
+                    <p>Slow-simmered black urad lentils and kidney beans enriched with butter and cream.</p>
+                    <span class="tag">Veg</span>
+                    <div class="meal-actions">
+                        <button class="action secondary recipe-toggle">Recipe + Ingredients</button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="meal">
+                <div class="meal-top">
+                        <img src="https://i.pinimg.com/1200x/28/b7/b7/28b7b7ec23f59c2c13b0b7a2a030add0.jpg" alt="Moong Dal Khichdi" loading="lazy" onerror="this.onerror=null;this.src='https://loremflickr.com/720/480/indian-food';">
+                    </div>
+                <div class="meal-body">
+                    <h3>Moong Dal Khichdi</h3>
+                    <div class="meta">⏱️ 20 min · Veg</div>
+                    <p>Light and comforting rice and split yellow moong pot meal with desi ghee.</p>
+                    <span class="tag">Veg</span>
+                    <div class="meal-actions">
+                        <button class="action secondary recipe-toggle">Recipe + Ingredients</button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="meal">
+                <div class="meal-top">
+                        <img src="https://i.pinimg.com/1200x/a6/6d/65/a66d65b51958d4899529ff752cd92b40.jpg" alt="Lauki Chana Dal" loading="lazy" onerror="this.onerror=null;this.src='https://loremflickr.com/720/480/indian-food';">
+                    </div>
+                <div class="meal-body">
+                    <h3>Lauki Chana Dal</h3>
+                    <div class="meta">⏱️ 30 min · Veg</div>
+                    <p>Nutritious Bengal gram cooked with tender bottle gourd and mild cumin tempering.</p>
+                    <span class="tag">Veg</span>
+                    <div class="meal-actions">
+                        <button class="action secondary recipe-toggle">Recipe + Ingredients</button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="meal">
+                <div class="meal-top">
+                        <img src="https://i.pinimg.com/1200x/31/02/08/31020845f17c3219a409e87f227a9d3f.jpg" alt="Masoor Dal Fry" loading="lazy" onerror="this.onerror=null;this.src='https://loremflickr.com/720/480/indian-food';">
+                    </div>
+                <div class="meal-body">
+                    <h3>Masoor Dal Fry</h3>
+                    <div class="meta">⏱️ 20 min · Veg</div>
+                    <p>Quick red lentils tempered with chopped onions, juicy tomatoes, and green chilies.</p>
+                    <span class="tag">Veg</span>
+                    <div class="meal-actions">
+                        <button class="action secondary recipe-toggle">Recipe + Ingredients</button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="meal">
+                <div class="meal-top">
+                        <img src="https://i.pinimg.com/1200x/7b/52/37/7b52373cdbb2a9a11253a2abba3da57a.jpg" alt="Khatta Meetha Kaddu" loading="lazy" onerror="this.onerror=null;this.src='https://loremflickr.com/720/480/indian-food';">
+                    </div>
+                <div class="meal-body">
+                    <h3>Khatta Meetha Kaddu</h3>
+                    <div class="meta">⏱️ 25 min · Veg</div>
+                    <p>Yellow pumpkin tossed with fenugreek seeds, amchur, and a hint of jaggery.</p>
+                    <span class="tag">Veg</span>
+                    <div class="meal-actions">
+                        <button class="action secondary recipe-toggle">Recipe + Ingredients</button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="meal">
+                <div class="meal-top">
+                        <img src="https://i.pinimg.com/736x/a8/86/23/a8862321029925820cd8790f51ae1ebe.jpg" alt="Crispy Jeera Aloo" loading="lazy" onerror="this.onerror=null;this.src='https://loremflickr.com/720/480/indian-food';">
+                    </div>
+                <div class="meal-body">
+                    <h3>Crispy Jeera Aloo</h3>
+                    <div class="meta">⏱️ 15 min · Veg</div>
+                    <p>Boiled potato cubes pan-fried with roasted cumin seeds, turmeric, and dry mango powder.</p>
+                    <span class="tag">Veg</span>
+                    <div class="meal-actions">
+                        <button class="action secondary recipe-toggle">Recipe + Ingredients</button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="meal">
+                <div class="meal-top">
+                        <img src="https://i.pinimg.com/736x/02/88/f0/0288f0dc2f82b91dfd064aa4b46a8c76.jpg" alt="Tariwale Aloo Tamatar" loading="lazy" onerror="this.onerror=null;this.src='https://loremflickr.com/720/480/indian-food';">
+                    </div>
+                <div class="meal-body">
+                    <h3>Tariwale Aloo Tamatar</h3>
+                    <div class="meta">⏱️ 20 min · Veg</div>
+                    <p>Crushed potatoes in a thin, spicy tomato-ginger broth best paired with pooris.</p>
+                    <span class="tag">Veg</span>
+                    <div class="meal-actions">
+                        <button class="action secondary recipe-toggle">Recipe + Ingredients</button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="meal">
+                <div class="meal-top">
+                        <img src="https://i.pinimg.com/1200x/54/de/f9/54def946558ed76f8424fe74d396c45b.jpg" alt="Aloo Gobi Matar" loading="lazy" onerror="this.onerror=null;this.src='https://loremflickr.com/720/480/indian-food';">
+                    </div>
+                <div class="meal-body">
+                    <h3>Aloo Gobi Matar</h3>
+                    <div class="meta">⏱️ 25 min · Veg</div>
+                    <p>Cauliflower florets, potatoes, and sweet green peas cooked dry with home spices.</p>
+                    <span class="tag">Veg</span>
+                    <div class="meal-actions">
+                        <button class="action secondary recipe-toggle">Recipe + Ingredients</button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="meal">
+                <div class="meal-top">
+                        <img src="https://i.pinimg.com/1200x/8d/9a/02/8d9a02f23bfbe0e10f52bb6e4b39da95.jpg" alt="Aloo Baingan" loading="lazy" onerror="this.onerror=null;this.src='https://loremflickr.com/720/480/indian-food';">
+                    </div>
+                <div class="meal-body">
+                    <h3>Aloo Baingan</h3>
+                    <div class="meta">⏱️ 25 min · Veg</div>
+                    <p>Small brinjals and potatoes slow-cooked in a tangy onion-tomato masala.</p>
+                    <span class="tag">Veg</span>
+                    <div class="meal-actions">
+                        <button class="action secondary recipe-toggle">Recipe + Ingredients</button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="meal">
+                <div class="meal-top">
+                        <img src="https://i.pinimg.com/1200x/2b/41/a0/2b41a06e0f171c82c54ef4cb38f7de65.jpg" alt="Aloo Shimla Mirch" loading="lazy" onerror="this.onerror=null;this.src='https://loremflickr.com/720/480/indian-food';">
+                    </div>
+                <div class="meal-body">
+                    <h3>Aloo Shimla Mirch</h3>
+                    <div class="meta">⏱️ 20 min · Veg</div>
+                    <p>Crunchy diced bell peppers and spiced potatoes stir-fried on high heat.</p>
+                    <span class="tag">Veg</span>
+                    <div class="meal-actions">
+                        <button class="action secondary recipe-toggle">Recipe + Ingredients</button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="meal">
+                <div class="meal-top">
+                        <img src="https://i.pinimg.com/1200x/d1/43/22/d143222e1af78bb0b944886c95867137.jpg" alt="Aloo Methi" loading="lazy" onerror="this.onerror=null;this.src='https://loremflickr.com/720/480/indian-food';">
+                    </div>
+                <div class="meal-body">
+                    <h3>Aloo Methi</h3>
+                    <div class="meta">⏱️ 20 min · Veg</div>
+                    <p>Fresh bitter fenugreek leaves stir-fried crisp with potato chunks and red chilies.</p>
+                    <span class="tag">Veg</span>
+                    <div class="meal-actions">
+                        <button class="action secondary recipe-toggle">Recipe + Ingredients</button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="meal">
+                <div class="meal-top">
+                        <img src="https://i.pinimg.com/736x/87/bf/d7/87bfd7c4be3f49886e34562cbcc0c7b6.jpg" alt="Banarasi Dum Aloo" loading="lazy" onerror="this.onerror=null;this.src='https://loremflickr.com/720/480/indian-food';">
+                    </div>
+                <div class="meal-body">
+                    <h3>Banarasi Dum Aloo</h3>
+                    <div class="meta">⏱️ 35 min · Veg</div>
+                    <p>Baby potatoes deep-fried and slow-cooked inside a rich, spiced tomato and yogurt gravy.</p>
+                    <span class="tag">Veg</span>
+                    <div class="meal-actions">
+                        <button class="action secondary recipe-toggle">Recipe + Ingredients</button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="meal">
+                <div class="meal-top">
+                        <img src="https://i.pinimg.com/736x/b9/1c/ac/b91cac32b716379ada8e53388dfa270e.jpg" alt="Paneer Butter Masala" loading="lazy" onerror="this.onerror=null;this.src='https://loremflickr.com/720/480/indian-food';">
+                    </div>
+                <div class="meal-body">
+                    <h3>Paneer Butter Masala</h3>
+                    <div class="meta">⏱️ 30 min · Veg</div>
+                    <p>Soft cottage cheese cubes folded in a silky, mildly sweet buttery tomato gravy.</p>
+                    <span class="tag">Veg</span>
+                    <div class="meal-actions">
+                        <button class="action secondary recipe-toggle">Recipe + Ingredients</button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="meal">
+                <div class="meal-top">
+                        <img src="https://i.pinimg.com/736x/93/3a/64/933a64318b1c7ef5d5deb5f4c324f7fc.jpg" alt="Matar Paneer" loading="lazy" onerror="this.onerror=null;this.src='https://loremflickr.com/720/480/indian-food';">
+                    </div>
+                <div class="meal-body">
+                    <h3>Matar Paneer</h3>
+                    <div class="meta">⏱️ 25 min · Veg</div>
+                    <p>Classic combination of green peas and fresh paneer in a homestyle onion curry.</p>
+                    <span class="tag">Veg</span>
+                    <div class="meal-actions">
+                        <button class="action secondary recipe-toggle">Recipe + Ingredients</button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="meal">
+                <div class="meal-top">
+                        <img src="https://i.pinimg.com/1200x/8a/84/69/8a84693ddd982c66f3a50fe61c4128de.jpg" alt="Palak Paneer" loading="lazy" onerror="this.onerror=null;this.src='https://loremflickr.com/720/480/indian-food';">
+                    </div>
+                <div class="meal-body">
+                    <h3>Palak Paneer</h3>
+                    <div class="meta">⏱️ 25 min · Veg</div>
+                    <p>Blanched smooth spinach purée infused with garlic, cumin, and soft paneer cubes.</p>
+                    <span class="tag">Veg</span>
+                    <div class="meal-actions">
+                        <button class="action secondary recipe-toggle">Recipe + Ingredients</button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="meal">
+                <div class="meal-top">
+                        <img src="https://i.pinimg.com/1200x/c7/14/91/c71491045c6a0fd7159a7d6106dc9676.jpg" alt="Paneer Bhurji" loading="lazy" onerror="this.onerror=null;this.src='https://loremflickr.com/720/480/indian-food';">
+                    </div>
+                <div class="meal-body">
+                    <h3>Paneer Bhurji</h3>
+                    <div class="meta">⏱️ 15 min · Veg</div>
+                    <p>Scrambled cottage cheese tossed with onion, tomato, ginger, and green chilies.</p>
+                    <span class="tag">Veg</span>
+                    <div class="meal-actions">
+                        <button class="action secondary recipe-toggle">Recipe + Ingredients</button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="meal">
+                <div class="meal-top">
+                        <img src="https://i.pinimg.com/736x/43/ba/fd/43bafd93efeeef83456db22b41e7c631.jpg" alt="Shahi Paneer" loading="lazy" onerror="this.onerror=null;this.src='https://loremflickr.com/720/480/indian-food';">
+                    </div>
+                <div class="meal-body">
+                    <h3>Shahi Paneer</h3>
+                    <div class="meta">⏱️ 30 min · Veg</div>
+                    <p>Royal paneer preparation made with cashew paste, cream, and aromatic whole spices.</p>
+                    <span class="tag">Veg</span>
+                    <div class="meal-actions">
+                        <button class="action secondary recipe-toggle">Recipe + Ingredients</button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="meal">
+                <div class="meal-top">
+                        <img src="https://i.pinimg.com/1200x/8c/98/fc/8c98fccf276a73582feaa646e3202907.jpg" alt="Punjabi Rajma Masala" loading="lazy" onerror="this.onerror=null;this.src='https://loremflickr.com/720/480/indian-food';">
+                    </div>
+                <div class="meal-body">
+                    <h3>Punjabi Rajma Masala</h3>
+                    <div class="meta">⏱️ 40 min · Veg</div>
+                    <p>Red kidney beans simmered in a thick, hearty gravy of roasted onions and tomatoes.</p>
+                    <span class="tag">Veg</span>
+                    <div class="meal-actions">
+                        <button class="action secondary recipe-toggle">Recipe + Ingredients</button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="meal">
+                <div class="meal-top">
+                        <img src="https://i.pinimg.com/1200x/af/20/8a/af208a66ff704c196e50a85034285d13.jpg" alt="Pindi Chole" loading="lazy" onerror="this.onerror=null;this.src='https://loremflickr.com/720/480/indian-food';">
+                    </div>
+                <div class="meal-body">
+                    <h3>Pindi Chole</h3>
+                    <div class="meta">⏱️ 35 min · Veg</div>
+                    <p>Spicy, dark chickpeas cooked with anardana (pomegranate seed powder) and dry roasted spices.</p>
+                    <span class="tag">Veg</span>
+                    <div class="meal-actions">
+                        <button class="action secondary recipe-toggle">Recipe + Ingredients</button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="meal">
+                <div class="meal-top">
+                        <img src="https://i.pinimg.com/736x/bd/b6/19/bdb6199840be9810f8a89a90c5417dc6.jpg" alt="Bhindi Do Pyaza" loading="lazy" onerror="this.onerror=null;this.src='https://loremflickr.com/720/480/indian-food';">
+                    </div>
+                <div class="meal-body">
+                    <h3>Bhindi Do Pyaza</h3>
+                    <div class="meta">⏱️ 20 min · Veg</div>
+                    <p>Crispy fried okra cooked with double the onions, amchur, and crushed coriander seeds.</p>
+                    <span class="tag">Veg</span>
+                    <div class="meal-actions">
+                        <button class="action secondary recipe-toggle">Recipe + Ingredients</button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="meal">
+                <div class="meal-top">
+                        <img src="https://i.pinimg.com/1200x/c8/73/31/c8733133653779babbf9c0eb0e31110a.jpg" alt="Baingan Bharta" loading="lazy" onerror="this.onerror=null;this.src='https://loremflickr.com/720/480/indian-food';">
+                    </div>
+                <div class="meal-body">
+                    <h3>Baingan Bharta</h3>
+                    <div class="meta">⏱️ 30 min · Veg</div>
+                    <p>Charcoal-roasted smoked eggplant mashed and cooked with garlic, peas, and green chilies.</p>
+                    <span class="tag">Veg</span>
+                    <div class="meal-actions">
+                        <button class="action secondary recipe-toggle">Recipe + Ingredients</button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="meal">
+                <div class="meal-top">
+                        <img src="https://i.pinimg.com/1200x/4b/95/5d/4b955d4db3741b40c44bd2ed389ea99d.jpg" alt="Simple Lauki Sabzi" loading="lazy" onerror="this.onerror=null;this.src='https://loremflickr.com/720/480/indian-food';">
+                    </div>
+                <div class="meal-body">
+                    <h3>Simple Lauki Sabzi</h3>
+                    <div class="meta">⏱️ 15 min · Veg</div>
+                    <p>Light bottle gourd cooked homestyle in minimal ghee with cumin and fresh coriander.</p>
+                    <span class="tag">Veg</span>
+                    <div class="meal-actions">
+                        <button class="action secondary recipe-toggle">Recipe + Ingredients</button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="meal">
+                <div class="meal-top">
+                        <img src="https://i.pinimg.com/1200x/cb/a5/69/cba569eb631ae74ee6766d56ab3e9121.jpg" alt="Turai (Ridge Gourd) Sabzi" loading="lazy" onerror="this.onerror=null;this.src='https://loremflickr.com/720/480/indian-food';">
+                    </div>
+                <div class="meal-body">
+                    <h3>Turai (Ridge Gourd) Sabzi</h3>
+                    <div class="meta">⏱️ 15 min · Veg</div>
+                    <p>Juicy ridge gourd tossed simply with hing, cumin seeds, and turmeric.</p>
+                    <span class="tag">Veg</span>
+                    <div class="meal-actions">
+                        <button class="action secondary recipe-toggle">Recipe + Ingredients</button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="meal">
+                <div class="meal-top">
+                        <img src="https://i.pinimg.com/736x/e2/d2/4c/e2d24cb05f923901c13c6a72d14b7754.jpg" alt="Matar Mushroom" loading="lazy" onerror="this.onerror=null;this.src='https://loremflickr.com/720/480/indian-food';">
+                    </div>
+                <div class="meal-body">
+                    <h3>Matar Mushroom</h3>
+                    <div class="meta">⏱️ 25 min · Veg</div>
+                    <p>Button mushrooms and tender green peas simmered in a spiced onion-tomato curry.</p>
+                    <span class="tag">Veg</span>
+                    <div class="meal-actions">
+                        <button class="action secondary recipe-toggle">Recipe + Ingredients</button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="meal">
+                <div class="meal-top">
+                        <img src="https://i.pinimg.com/1200x/32/f2/8e/32f28e8847dd1ba6bfb3488b20b5b987.jpg" alt="Gajar Matar Aloo" loading="lazy" onerror="this.onerror=null;this.src='https://loremflickr.com/720/480/indian-food';">
+                    </div>
+                <div class="meal-body">
+                    <h3>Gajar Matar Aloo</h3>
+                    <div class="meta">⏱️ 20 min · Veg</div>
+                    <p>Winter staple made of sweet carrots, peas, and potatoes stir-fried in mustard oil.</p>
+                    <span class="tag">Veg</span>
+                    <div class="meal-actions">
+                        <button class="action secondary recipe-toggle">Recipe + Ingredients</button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="meal">
+                <div class="meal-top">
+                        <img src="https://i.pinimg.com/736x/7e/cc/73/7ecc73031cffb84d946f134cb11de5c1.jpg" alt="Lobia Masala (Black Eyed Peas)" loading="lazy" onerror="this.onerror=null;this.src='https://loremflickr.com/720/480/indian-food';">
+                    </div>
+                <div class="meal-body">
+                    <h3>Lobia Masala (Black Eyed Peas)</h3>
+                    <div class="meta">⏱️ 25 min · Veg</div>
+                    <p>Protein-packed black-eyed peas simmered in a thick, fragrant gravy.</p>
+                    <span class="tag">Veg</span>
+                    <div class="meal-actions">
+                        <button class="action secondary recipe-toggle">Recipe + Ingredients</button>
+                    </div>
+                </div>
+            </article>
+            <article class="meal">
+                <div class="meal-top">
+                        <img src="https://i.pinimg.com/736x/80/ad/6b/80ad6bc304538d6935ee02058d10cb42.jpg" alt="Palak Chole" loading="lazy" onerror="this.onerror=null;this.src='https://loremflickr.com/720/480/indian-food';">
+                    </div>
+                <div class="meal-body">
+                    <h3>Palak Chole</h3>
+                    <div class="meta">⏱️ 30 min · Veg</div>
+                    <p>Spinach and chickpeas cooked together in a mildly spiced onion-tomato gravy.</p>
+                    <span class="tag">Veg</span>
+                    <div class="meal-actions">
+                        <button class="action secondary recipe-toggle">Recipe + Ingredients</button>
+                    </div>
+                </div>
+                </article>
+            </div>
+        </section>           
+    </main>
+
+        <!-- Footer -->
+    <footer class="site-footer">
+        <div class="footer-inner">
+
+            <div class="footer-brand">🍛 Maa's <span>Meal Magic</span></div>
+
+            <p class="footer-love">
+                <span data-en="Made with ❤️ for every family asking “What should we cook today?”" data-hi="❤️ उन सभी परिवारों के लिए जो पूछते हैं, “आज क्या बनाएँ?”">
+                    Made with ❤️ for every family asking “What should we cook today?”
+                </span>
+            </p>
+
+            <div class="footer-divider" aria-hidden="true"></div>
+
+            <p class="footer-note">
+                <span data-en="Meal ideas are suggestions — adjust ingredients and spice levels to your family's needs." data-hi="ये केवल सुझाव हैं — सामग्री और मसालों की मात्रा अपने परिवार के अनुसार रखें।">
+                    Meal ideas are suggestions — adjust ingredients and spice levels to your family's needs.
+                </span>
+            </p>
+
+            <a href="#" class="footer-top">↑ Back to top</a>
+
+        </div>
+    </footer>
+
+    <!-- Surprise Modal Structure -->
+    <div class="modal" id="modal" role="dialog" aria-modal="true">
+        <div class="modal-box">
+            <button class="mclose" aria-label="Close">×</button>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast"></div>
+
+    <script src="script.js"></script>
+    <script src="slats-background.js"></script>
+
+</body>
+</html>
