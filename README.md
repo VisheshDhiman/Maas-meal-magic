@@ -50,6 +50,6 @@ This project was created to provide a simple and convenient way to explore every
 
 Created as a personal web development project.
 
----
+--
 
 **Maa's Meal Magic**
